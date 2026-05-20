@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Biografía</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0b0f19;
+            background-image:
+                    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.15) 0px, transparent 50%),
+                    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.15) 0px, transparent 50%);
+            padding: 24px;
+        }
+        .contenedor { width: 100%; max-width: 480px; }
+        .tarjeta {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            padding: 40px 32px;
+            text-align: center;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .avatar-wrapper {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, #2563eb, #0ea5e9);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.2);
+        }
+        .avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #0f172a;
+        }
+        .titulo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #f8fafc;
+            letter-spacing: -0.5px;
+            margin-bottom: 24px;
+        }
+        .bio-caja {
+            text-align: left;
+            margin-bottom: 32px;
+        }
+        .bio-caja p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #cbd5e1;
+            margin-bottom: 16px;
+            font-weight: 400;
+        }
+        .bio-caja p:last-child { margin-bottom: 0; }
+        .acciones { display: flex; flex-direction: column; gap: 12px; }
+        .boton {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            background: #2563eb;
+            color: #ffffff;
+        }
+        .boton:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+        }
+        .boton-secundario {
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .boton-secundario:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f8fafc;
+            box-shadow: none;
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta">
+        <div class="avatar-wrapper">
+            <img src="https://i.pinimg.com/736x/62/e7/b0/62e7b0df0505d789df52b4b00346c9d9.jpg" alt="Foto de perfil de Ernesto" class="avatar">
+        </div>
+
+        <h1 class="titulo" th:text="${titulo}">Mi Biografía</h1>
+
+        <div class="bio-caja">
+            <p>Hola, soy Ernesto. Soy una persona tranquila y me gusta pasar tiempo con mis amigos y familia. Actualmente estoy cursando el quinto año de perito y estoy a mitad de mi etapa escolar. Me considero una persona sociable y siempre trato de dar lo mejor de mí en todo lo que hago.</p>
+            <p>Me gusta aprender cosas nuevas y estoy interesado en seguir estudiando después de graduarme. Creo que la educación es muy importante para el futuro y por eso me esfuerzo en mis estudios. También disfruto de los momentos de diversión y trato de mantener un buen equilibrio entre el estudio y el descanso.</p>
+            <p>En mi tiempo libre me gusta escuchar música, ver películas y salir con mis amigos. Me considero una persona positiva y me gusta ayudar a los demás cuando puedo. Mi meta es terminar el colegio con buenas notas y luego buscar oportunidades para seguir creciendo profesionalmente.</p>
+        </div>
+
+        <div class="acciones">
+            <a class="boton" th:href="@{/usuario}">Ir a Usuario</a>
+            <a class="boton" th:href="@{/datos}">Ir a Datos</a>
+            <a class="boton boton-secundario" th:href="@{/home}">Regresar al Inicio</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

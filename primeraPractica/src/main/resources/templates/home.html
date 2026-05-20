@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0b0f19;
+            background-image:
+                    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.15) 0px, transparent 50%),
+                    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.15) 0px, transparent 50%);
+            padding: 24px;
+        }
+        .tarjeta {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            padding: 40px 32px;
+            width: 100%; max-width: 440px; text-align: center;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .titulo { font-size: 26px; font-weight: 700; color: #f8fafc; letter-spacing: -0.5px; margin-bottom: 6px; }
+        .saludo { color: #94a3b8; font-size: 15px; margin-bottom: 12px; }
+        .usuario { color: #38bdf8; font-weight: 600; }
+        .acciones { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+        .boton {
+            display: flex; align-items: center; justify-content: center;
+            padding: 14px; border-radius: 14px; text-decoration: none;
+            background: #2563eb; color: white; font-weight: 600; font-size: 15px; transition: 0.2s ease;
+        }
+        .boton:hover { background: #1d4ed8; transform: translateY(-1px); box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4); }
+        .logout-btn {
+            width: 100%; background: transparent; border: 1px solid rgba(239, 68, 68, 0.3); padding: 14px; border-radius: 14px;
+            color: #f87171; font-weight: 600; font-size: 15px; cursor: pointer; margin-top: 8px; transition: all 0.2s ease;
+        }
+        .logout-btn:hover { background: rgba(239, 68, 68, 0.1); color: #ef4444; border-color: #ef4444; }
+    </style>
+</head>
+<body>
+<div class="tarjeta">
+    <h1 class="titulo">Bienvenido</h1>
+    <p class="saludo">Hola, <span class="usuario" th:text="${username}"></span> 👋</p>
+
+    <div class="acciones">
+        <a class="boton" th:href="@{/usuario}">Ver Usuarios</a>
+        <a class="boton" th:href="@{/datos}">Ver Mis Datos</a>
+        <a class="boton" th:href="@{/biografia}">Ver Mi Biografía</a>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-btn">Cerrar Sesión</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

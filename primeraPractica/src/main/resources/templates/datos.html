@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datos Personales</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #0b0f19;
+            background-image:
+                    radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.15) 0px, transparent 50%),
+                    radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.15) 0px, transparent 50%);
+            padding: 24px;
+        }
+        .contenedor { width: 100%; max-width: 440px; }
+        .tarjeta {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            padding: 40px 32px;
+            text-align: center;
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .titulo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #f8fafc;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        .subtitulo {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-bottom: 32px;
+        }
+        .datos {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+        .dato {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px 20px;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+        .dato:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+        .etiqueta {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.75px;
+        }
+        .valor {
+            font-size: 16px;
+            font-weight: 500;
+            color: #f1f5f9;
+        }
+        .acciones { display: flex; flex-direction: column; gap: 12px; }
+        .boton {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            background: #2563eb;
+            color: #ffffff;
+        }
+        .boton:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+    <div class="tarjeta">
+        <h1 class="titulo">Datos Personales</h1>
+        <p class="subtitulo">Información del usuario desde Thymeleaf</p>
+
+        <div class="datos">
+            <div class="dato">
+                <span class="etiqueta">Nombre</span>
+                <span class="valor" th:text="${Nombre}"></span>
+            </div>
+
+            <div class="dato">
+                <span class="etiqueta">Apellido</span>
+                <span class="valor" th:text="${Apellido}"></span>
+            </div>
+
+            <div class="dato">
+                <span class="etiqueta">Edad</span>
+                <span class="valor" th:text="${Edad}"></span>
+            </div>
+        </div>
+
+        <div class="acciones">
+            <a class="boton" th:href="@{/usuario}">Ir a Usuario</a>
+            <a class="boton" th:href="@{/biografia}">Ir a Biografía</a>
+            <a class="boton" th:href="@{/home}">Ir a Home</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
